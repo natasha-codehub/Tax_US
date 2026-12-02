@@ -111,6 +111,13 @@ footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--faint);f
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ring{display:none}nav a{margin:0 14px 0 0}}
 @media(prefers-reduced-motion:no-preference){.line.done{transition:background .15s}}
+.cmpwrap{padding:14px 18px;margin:24px 0}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;vertical-align:top}
+.cmp thead th{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--blue);font-weight:600;border-bottom:1.5px dashed var(--rule)}
+.cmp tbody th{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--faint);width:30%}
+.cmp tbody tr+tr th,.cmp tbody tr+tr td{border-top:1px dashed var(--rule)}
+@media(max-width:600px){.cmpwrap{padding:10px 12px}.cmp{font-size:14px}.cmp th,.cmp td{padding:8px 5px}}
 </style>
 </head>
 <body>
@@ -153,33 +160,62 @@ const QUESTIONS=[
  {q:"Does the seller have to collect?",short:"Only if it sells enough into the state."},
  {q:"Is the item taxable?",short:""},
  {q:"At what rate?",short:""},
- {q:"If not, who owes it?",short:"The buyer. Now it's called use tax."},
+ {q:"Seller didn't collect? Who owes it?",short:"The buyer. Now it's called use tax."},
  {q:"Who pays the state, and when?",short:"The buyer, on a return they already file."},
  {q:"Who checks?",short:""}
 ];
 
 const EPISODES=[
- {n:1,status:"live",date:"Dec 2026",title:"The tax that changes seats",
-  myth:"No sales tax on the bill? Then nobody owes it.",
-  covers:[1,4,5],
+ {n:1,status:"live",date:"Dec 2026",title:"Sales tax vs use tax",
+  myth:"Use tax is an extra tax on top of sales tax.",
+  covers:[4,5],
   body:[
-   ["p","Not true. It was the first thing I had to unlearn."],
-   ["p","I'm a PM learning US sales tax in public. I use one map: six questions every sale must answer. Today we cover three."],
+   ["p","No. You never pay both. It's one tax with two names."],
+   ["p","I'm a PM learning US sales tax in public. These are the questions I asked first, and the answers that finally made it click."],
+   ["h","Sales tax: the seller's job"],
+   ["p","The seller adds tax to your bill. Then the seller sends that money to the state."],
+   ["h","Use tax: the buyer's job"],
+   ["p","Sometimes the seller doesn't charge tax. The tax doesn't go away. The buyer owes it."],
+   ["p","The buyer works out the amount and pays the state directly. That's use tax."],
+   ["compare",{heads:["Sales tax","Use tax"],rows:[
+     ["Who adds it","The seller, on the bill","The buyer, on their own"],
+     ["Who pays the state","The seller","The buyer"],
+     ["Rate","The local rate","The same rate"],
+     ["When it applies","The seller must collect","The seller didn't collect"],
+     ["Where it's filed","The seller's tax return","The buyer's tax return"]]}],
+   ["h","How does a buyer even know?"],
+   ["p","They check the invoice. A taxable item with no tax line means use tax is owed. A lower rate than their local one means they owe the difference."],
+   ["p","One catch. If the buyer will resell the item, nothing is owed."],
+   ["h","When does the buyer pay?"],
+   ["p","Not per purchase. They add it up and put it on a return they already file. Businesses file monthly, quarterly or yearly. People file once a year, with income tax."],
+   ["aside","One tax, with a backup plan. Use tax is the backup."],
+   ["pm",{tax:"Was tax charged on this invoice?",pm:"Whose system should notice that it wasn't?",
+     after:"On the selling side, that's checkout. On the buying side, that's AP. One tax, two products."}],
+   ["next","Why would a seller not charge tax at all? It's the $100,000 question."],
+   ["p","Tax folks, tell me what I got wrong."]
+  ]},
+ {n:2,status:"live",date:"Dec 2026",title:"The tax that changes seats",
+  myth:"Small orders skip sales tax.",
+  covers:[1],
+  body:[
+   ["p","They don't. The size of your order doesn't matter. The size of the seller does."],
+   ["p","Last episode: if the seller doesn't charge sales tax, the buyer owes use tax. Today: when does the seller have to charge?"],
    ["h","1. Does the seller have to collect?"],
-   ["p","Only if it sells enough into that state. Most states set the bar at $100,000 a year. Below it, the seller charges nothing."],
-   ["h","4. If not, who owes it?"],
-   ["p","The buyer. The tax just changes seats. Now it's called use tax."],
-   ["h","5. Who pays the state, and when?"],
-   ["p","The buyer. They add it to a tax return they already file. Businesses file monthly, quarterly or yearly. People file once a year."],
+   ["p","Each state asks one question. Did this seller sell enough into my state this year? That's called economic nexus."],
+   ["p","Most states set the bar at $100,000 in sales. Cross it, and the seller charges tax from the first dollar. Stay under it, and the seller charges nothing."],
+   ["h","So where does the tax go?"],
+   ["p","It changes seats. It moves from the seller to the buyer, as use tax."],
+   ["h","Why the bar exists"],
+   ["p","Before 2018, a seller only had to collect in states where it had an office or a warehouse. A Supreme Court case called Wayfair changed that. Now sales count too."],
    ["aside","The US has 12,000+ tax jurisdictions. Each one has an opinion about your invoice."],
    ["pm",{tax:"Is tax owed here?",pm:"Which system knows, and when?",
-     after:"Build checkout? You own question 1. Build AP? You own 4 and 5."}],
+     after:"Checkout has to know which states the seller has crossed the bar in. Before the customer clicks pay."}],
    ["next","Who checks? And does anyone really pay use tax?"],
    ["p","Tax folks, tell me what I got wrong."]
   ]},
- {n:2,status:"soon",title:"Does anyone really pay use tax?",
+ {n:3,status:"soon",title:"Does anyone really pay use tax?",
   myth:"Everyone pays use tax.",covers:[6],body:[]},
- {n:3,status:"soon",title:"Why does use tax exist?",
+ {n:4,status:"soon",title:"Why does use tax exist?",
   myth:"Just audit the seller. Problem solved.",covers:[4],body:[]}
 ];
 
@@ -224,6 +260,7 @@ function block([t,v]){
  if(t==="h")return `<h3>${esc(v)}</h3>`;
  if(t==="aside")return `<p class="aside">${esc(v)}</p>`;
  if(t==="next")return `<p class="next">Next stop: ${esc(v)}</p>`;
+ if(t==="compare")return `<div class="paper cmpwrap"><table class="cmp"><thead><tr><th></th>${v.heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${v.rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  if(t==="list")return `<ul>${v.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
  if(t==="pm")return `<div class="paper pm"><div class="row"><span class="who">tax pro asks</span><span class="say">"${esc(v.tax)}"</span></div><div class="row pmrow"><span class="who">PM asks</span><span class="say">"${esc(v.pm)}"</span></div>${v.after?`<p class="after">${esc(v.after)}</p>`:""}</div>`;
  return "";
