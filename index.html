@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Not Included</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, nerdy, plain. A PM learning tax in public, for PMs new to tax.
+   IDEA: the site behaves like a long printed till receipt; each episode rings up line items.
+   PICTURE: the receipt journey map, six questions as line items, stamped by episode.
+   COLOUR and TYPE: paper white, black ink, one faded red stamp ink. DM Sans to read, Plex Mono on the receipt.
+   LAYOUT: masthead, receipt map beside the intro, episode stubs, then the reader view on #ep-n. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eeece7,#151515);--paper:light-dark(#ffffff,#202020);--ink:light-dark(#1b1b1b,#ecebe8);
+--soft:light-dark(#5f5d58,#a9a7a2);--faint:light-dark(#9a978f,#76746f);--rule:light-dark(#cfccc4,#3a3936);
+--red:light-dark(#b8463b,#e07a6e);--redbg:light-dark(#f6e4e1,#3a2522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{padding:22px 0;border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px}
+.brand svg{flex:none}
+nav a{font-size:15px;color:var(--soft);text-decoration:none;margin-left:18px}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,5vw,72px) 0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--soft);max-width:34em;margin:0 0 22px}
+.by{font-size:15px;color:var(--faint)}
+.paper{background:var(--paper);position:relative;filter:drop-shadow(0 10px 18px rgba(0,0,0,.08))}
+.paper::before,.paper::after{content:"";position:absolute;left:0;right:0;height:10px;background:
+linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px repeat-x,
+linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px repeat-x}
+.paper::before{top:-10px;transform:scaleY(-1)}
+.paper::after{bottom:-10px}
+.receipt{padding:26px 26px 22px;font-family:"IBM Plex Mono",monospace;font-size:14px;max-width:440px;margin:0 auto;width:100%}
+.r-head{text-align:center;margin-bottom:6px}
+.r-head b{display:block;font-size:17px;font-weight:600}
+.r-head span{color:var(--soft);font-size:13px}
+.dash{border:0;border-top:1.5px dashed var(--rule);margin:12px 0}
+.cols{display:flex;justify-content:space-between;color:var(--faint);font-size:13px}
+.line{display:flex;justify-content:space-between;gap:12px;width:100%;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);background:none;border:0;font:inherit;color:var(--faint);text-align:left;cursor:default;border-radius:3px}
+.line .q{flex:1}
+.line .ep{white-space:nowrap}
+.line.done{color:var(--ink);cursor:pointer}
+.line.done .ep{color:var(--red);font-weight:600}
+.line.done:hover,.line.done:focus-visible{background:var(--redbg);outline:none}
+.line.now{background:var(--redbg);color:var(--red)}
+.line .tw{display:inline-block;width:1em;color:var(--faint)}
+.line.next{color:var(--soft)}
+.line.next .ep{color:var(--red)}
+.detail{display:none;margin:2px 0 8px 1.6em;padding:8px 10px;border-left:2px solid var(--red);font-size:13px;color:var(--soft)}
+.detail.open{display:block}
+.detail a{color:var(--red);font-weight:600}
+.more{display:block;width:100%;margin:6px 0 0;padding:8px;background:none;border:1.5px dashed var(--rule);border-radius:3px;font:inherit;font-size:13px;color:var(--soft);cursor:pointer;min-height:40px}
+.more:hover,.more:focus-visible{color:var(--ink);border-color:var(--soft);outline:none}
+.hidden-items{display:none}.hidden-items.open{display:block}
+.tot{display:flex;justify-content:space-between;font-weight:600;margin-top:4px}
+.sub{display:flex;justify-content:space-between;color:var(--soft)}
+.stamp{display:block;width:150px;margin:18px auto 8px;transform:rotate(-7deg)}
+.bars{display:block;margin:6px auto 4px;height:34px;width:200px}
+.fine{text-align:center;color:var(--faint);font-size:12px}
+.ring{position:absolute;right:-26px;top:38%;width:120px;opacity:.5;pointer-events:none}
+section.eps{padding:8px 0 64px}
+h2{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:700}
+.sec-sub{color:var(--soft);margin:0 0 26px}
+.stubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px 24px}
+.stub{display:block;text-decoration:none;padding:22px 22px 20px}
+.stub .n{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);display:flex;justify-content:space-between}
+.stub h3{font-size:20px;line-height:1.25;margin:10px 0 10px}
+.stub .myth{font-size:15px;color:var(--soft);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--rule);padding:2px 8px;border-radius:3px;color:var(--soft)}
+.stub.live .chip{border-color:var(--red);color:var(--red)}
+.stub.live:hover h3,.stub.live:focus-visible h3{text-decoration:underline}
+.stub.soon{opacity:.75}
+.soonlbl{color:var(--red)}
+.reader{display:none;padding:clamp(28px,4vw,56px) 0 72px}
+body.reading .home{display:none}body.reading .reader{display:block}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+.back{font-size:15px;color:var(--soft);text-decoration:none;display:inline-block;margin-bottom:22px}
+.back:hover{color:var(--ink)}
+article{max-width:680px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);margin-bottom:12px}
+.myth-box{border:2px solid var(--red);color:var(--red);padding:16px 18px;margin:0 0 26px;transform:rotate(-.6deg);background:var(--paper)}
+.myth-box small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;margin-bottom:4px}
+.myth-box p{margin:0;font-size:21px;line-height:1.35;font-weight:500}
+article h3{font-size:21px;margin:32px 0 6px}
+article p{margin:0 0 14px}
+article ol,article ul{padding-left:1.3em;margin:0 0 16px}
+.aside{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--soft);border-left:2px dashed var(--rule);padding:4px 0 4px 16px;margin:22px 0}
+.pm{padding:22px 24px;margin:30px 0}
+.pm .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:8px 0}
+.pm .row+.row{border-top:1.5px dashed var(--rule)}
+.pm .who{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);padding-top:3px}
+.pm .row.pmrow .who{color:var(--red);font-weight:600}
+.pm .row.pmrow .say{font-weight:500}
+.pm .after{margin:12px 0 0;color:var(--soft);font-size:16px}
+.next{font-family:"IBM Plex Mono",monospace;font-size:14px;border-top:1.5px dashed var(--rule);padding-top:16px;margin-top:34px;color:var(--soft)}
+.side{position:sticky;top:24px}
+.side .receipt{padding:20px 20px 16px;font-size:13px}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.side .receipt{max-width:100%}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ring{display:none}nav a{margin:0 14px 0 0}}
+@media(prefers-reduced-motion:no-preference){.line.done{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#" aria-label="Tax Not Included home">
+<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M3 2h24v30l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h14M8 15h14M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="21" r="3" fill="none" stroke="#b8463b" stroke-width="2"/></svg>
+Tax Not Included</a>
+<nav><a href="#map">The map</a><a href="#episodes">Episodes</a></nav>
+</div></header>
+
+<main>
+<div class="home">
+<div class="wrap hero" id="map">
+<div>
+<h1>Tax Not Included</h1>
+<p class="lead">A PM learning US sales and use tax in public. One map, six questions, plain words. Written for product managers who just landed in a tax domain.</p>
+<p class="by">By Natasha Agarwal, Senior AI Product Manager</p>
+</div>
+<div style="position:relative">
+<div class="paper receipt" id="bigReceipt"></div>
+<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#b08a5a" stroke-width="5" stroke-dasharray="210 30 40 20" opacity=".45"/></svg>
+</div>
+</div>
+<section class="eps wrap" id="episodes">
+<h2>Episodes</h2>
+<p class="sec-sub">Each episode rings up a few line items on the map.</p>
+<div class="stubs" id="stubs"></div>
+</section>
+</div>
+
+<div class="reader wrap" id="reader"></div>
+</main>
+
+<footer><div class="wrap"><span>Keep this receipt. States will.</span><span>Tax Not Included, a learning series by Natasha Agarwal</span></div></footer>
+
+<script>
+{
+/* The map. Add a line item any time; "short" is the one-line answer shown once an episode covers it. */
+const QUESTIONS=[
+ {q:"Does the seller have to collect?",short:"Only if it sold enough into the state this year. That bar is economic nexus."},
+ {q:"Is the item taxable?",short:""},
+ {q:"At what rate?",short:""},
+ {q:"If the seller didn't collect, who owes it?",short:"The buyer. The tax changes seats and becomes use tax."},
+ {q:"Who pays the state, and when?",short:"The buyer pays directly, on a return they already file."},
+ {q:"Who checks?",short:""}
+];
+
+const EPISODES=[
+ {n:1,status:"live",date:"Dec 2026",title:"The tax that changes seats",
+  myth:"If the seller didn't charge sales tax, nobody owes it.",
+  covers:[1,4,5],
+  body:[
+   ["p","That's a myth. It was also the first thing I had to unlearn."],
+   ["p","I'm a PM learning US sales and use tax in public. To keep myself on track, I'm using one simple map: six questions every taxable sale has to answer. Today: questions 1, 4 and 5."],
+   ["h","1. Does the seller have to collect?"],
+   ["p","It depends on the seller, not the order. Each state asks one question: did this seller sell enough into my state this year? That's called economic nexus."],
+   ["p","In most states the bar is $100,000 in sales. Cross it, and the seller collects on every taxable sale from the first dollar. Stay under it, and the seller collects nothing."],
+   ["h","4. If the seller didn't collect, who owes it?"],
+   ["p","The buyer. The tax doesn't disappear. It just changes seats."],
+   ["p","When the buyer pays it, it's called use tax. Same rate, same money, different person paying."],
+   ["h","5. Who pays the state, and when?"],
+   ["p","The buyer pays the state directly, on a return they already file. Businesses do it monthly, quarterly or yearly. Individuals do it once a year with their income tax."],
+   ["aside","The US has more than 12,000 sales tax jurisdictions. Every one of them has an opinion about your invoice."],
+   ["pm",{tax:"Is tax owed on this sale?",pm:"Which system knows the answer, and at what moment?",
+     after:"That second question is the job. If you build checkout, your product lives on question 1. If you build AP or procurement, it lives on questions 4 and 5. Same invoice, opposite sides."}],
+   ["next","Next up, question 6: who checks? And does anyone actually pay use tax?"],
+   ["p","Tax folks, tell me where I've oversimplified. I'm learning in public."]
+  ]},
+ {n:2,status:"soon",title:"Does anyone actually pay use tax?",
+  myth:"Use tax is just sales tax with extra steps.",covers:[6],body:[]},
+ {n:3,status:"soon",title:"Why does use tax even exist?",
+  myth:"Auditing sellers would catch everything.",covers:[4],body:[]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const live=EPISODES.filter(e=>e.status==="live");
+const firstLive=q=>live.find(e=>e.covers.includes(q));
+const nextSoon=q=>EPISODES.find(e=>e.status==="soon"&&e.covers.includes(q));
+
+const stampSvg=`<svg class="stamp" viewBox="0 0 150 54" role="img" aria-label="Stamp: use tax may apply"><rect x="3" y="3" width="144" height="48" rx="4" fill="none" stroke="var(--red)" stroke-width="2.5"/><rect x="8" y="8" width="134" height="38" rx="2" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 2"/><text x="75" y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--red)">use tax may apply</text></svg>`;
+const barsSvg=()=>{let x=0,r="";const w=[2,1,3,1,1,2,4,1,2,1,3,2,1,1,3,1,2,4,1,2,1,1,3,2,1,2,3,1,1,2,1,3,2];for(const v of w){r+=`<rect x="${x}" y="0" width="${v}" height="34" fill="currentColor"/>`;x+=v+2}return `<svg class="bars" viewBox="0 0 ${x} 34" preserveAspectRatio="none" aria-hidden="true" style="color:var(--soft)">${r}</svg>`};
+
+function receipt(current,id){
+ const learned=new Set(live.flatMap(e=>e.covers));
+ const all=QUESTIONS.map((x,i)=>({k:i+1,...x,ep:firstLive(i+1),soon:nextSoon(i+1)}));
+ const done=all.filter(x=>x.ep);
+ const open=all.filter(x=>!x.ep);
+ const sched=open.filter(x=>x.soon).sort((a,b)=>a.soon.n-b.soon.n);
+ const next=sched[0]||open[0];
+ const rest=open.filter(x=>x!==next);
+ const doneRows=done.map(x=>{
+  const isNow=current&&current.covers.includes(x.k);
+  const did=`${id}-q${x.k}`;
+  const link=current&&current.n===x.ep.n?"":` <a href="#ep-${x.ep.n}">Read episode ${x.ep.n}</a>`;
+  return `<button class="line done${isNow?" now":""}" data-toggle="${did}" aria-expanded="${isNow?"true":"false"}" aria-controls="${did}"><span class="q"><span class="tw" aria-hidden="true">${isNow?"-":"+"}</span>${pad(x.k)} ${esc(x.q)}</span><span class="ep">ep ${x.ep.n}</span></button>
+  <div class="detail${isNow?" open":""}" id="${did}">${esc(x.short||"Covered in this episode.")}${link}</div>`;
+ }).join("");
+ const nextRow=next?`<div class="line next"><span class="q"><span class="tw" aria-hidden="true">&gt;</span>${pad(next.k)} ${esc(next.q)}</span><span class="ep">${next.soon?`ep ${next.soon.n} printing`:"printing next"}</span></div>`:"";
+ const restRows=rest.length?`<button class="more" data-toggle="${id}-more" aria-expanded="false" aria-controls="${id}-more">+ ${rest.length} more line item${rest.length>1?"s":""}, not printed yet</button>
+  <div class="hidden-items" id="${id}-more">${rest.map(x=>`<div class="line"><span class="q"><span class="tw"></span>${pad(x.k)} ${esc(x.q)}</span><span class="ep">${x.soon?`ep ${x.soon.n}`:"soon"}</span></div>`).join("")}</div>`:"";
+ return `<div class="r-head"><b>Tax Not Included</b><span>learning US sales and use tax, in public</span></div>
+ <hr class="dash"><div class="cols"><span>line item</span><span>episode</span></div><hr class="dash">
+ ${doneRows}${nextRow}${restRows}<hr class="dash">
+ <div class="tot"><span>Learned so far</span><span>${learned.size} / ${QUESTIONS.length}</span></div>
+ <div class="sub"><span>Episodes printed</span><span>${live.length}</span></div>
+ <div class="sub"><span>Tax collected</span><span>$0.00</span></div>
+ ${stampSvg}${barsSvg()}<div class="fine">keep this receipt. states will.</div>`;
+}
+
+function stubs(){
+ return EPISODES.map(e=>{
+  const chips=e.covers.map(c=>`<span class="chip">Q${pad(c)}</span>`).join("");
+  const head=`<div class="n"><span>Episode ${pad(e.n)}</span><span class="${e.status==="soon"?"soonlbl":""}">${e.status==="live"?esc(e.date||""):"coming soon"}</span></div>`;
+  const inner=`${head}<h3>${esc(e.title)}</h3><p class="myth">Myth: ${esc(e.myth)}</p><div class="chips">${chips}</div>`;
+  return e.status==="live"?`<a class="paper stub live" href="#ep-${e.n}">${inner}</a>`:`<div class="paper stub soon">${inner}</div>`;
+ }).join("");
+}
+
+function block([t,v]){
+ if(t==="p")return `<p>${esc(v)}</p>`;
+ if(t==="h")return `<h3>${esc(v)}</h3>`;
+ if(t==="aside")return `<p class="aside">${esc(v)}</p>`;
+ if(t==="next")return `<p class="next">Next stop: ${esc(v)}</p>`;
+ if(t==="list")return `<ul>${v.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+ if(t==="pm")return `<div class="paper pm"><div class="row"><span class="who">tax pro asks</span><span class="say">"${esc(v.tax)}"</span></div><div class="row pmrow"><span class="who">PM asks</span><span class="say">"${esc(v.pm)}"</span></div>${v.after?`<p class="after">${esc(v.after)}</p>`:""}</div>`;
+ return "";
+}
+
+function reader(e){
+ const covers=e.covers.map(c=>`Q${pad(c)}`).join(", ");
+ return `<a class="back" href="#">Back to the map</a>
+ <div class="rgrid"><article>
+  <div class="kicker">Episode ${pad(e.n)} · ${esc(e.date||"")} · covers ${covers}</div>
+  <h1>${esc(e.title)}</h1>
+  <div class="myth-box"><small>Myth</small><p>"${esc(e.myth)}"</p></div>
+  ${e.body.map(block).join("")}
+ </article>
+ <aside class="side"><div class="paper receipt" id="sideReceipt">${receipt(e,"s")}</div></aside></div>`;
+}
+
+const big=document.getElementById("bigReceipt"),st=document.getElementById("stubs"),rd=document.getElementById("reader");
+big.innerHTML=receipt(null,"m");st.innerHTML=stubs();
+
+function route(){
+ const m=location.hash.match(/^#ep-(\d+)$/);
+ const e=m&&live.find(x=>x.n===+m[1]);
+ if(e){rd.innerHTML=reader(e);document.body.classList.add("reading");document.title=`Ep ${e.n}: ${e.title} · Tax Not Included`;window.scrollTo(0,0)}
+ else{document.body.classList.remove("reading");rd.innerHTML="";document.title="Tax Not Included";
+  if(location.hash==="#map"||location.hash==="#episodes"){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}}
+}
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("button[data-toggle]");if(!b)return;
+ const t=document.getElementById(b.dataset.toggle);if(!t)return;
+ const on=!t.classList.contains("open");t.classList.toggle("open",on);b.setAttribute("aria-expanded",on);
+ const tw=b.querySelector(".tw");if(tw)tw.textContent=on?"-":"+";
+ if(b.classList.contains("more")){const n=t.children.length;b.textContent=on?"Hide unprinted line items":`+ ${n} more line item${n>1?"s":""}, not printed yet`}
+});
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
