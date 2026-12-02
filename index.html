@@ -125,7 +125,7 @@ Tax Not Included</a>
 <div class="wrap hero" id="map">
 <div>
 <h1>Tax Not Included</h1>
-<p class="lead">A PM learning US sales and use tax in public. One map, six questions, plain words. Written for product managers who just landed in a tax domain.</p>
+<p class="lead">A PM learning US sales tax in public. Six questions. Plain words. For PMs new to tax.</p>
 <p class="by">By Natasha Agarwal, Senior AI Product Manager</p>
 </div>
 <div style="position:relative">
@@ -135,7 +135,7 @@ Tax Not Included</a>
 </div>
 <section class="eps wrap" id="episodes">
 <h2>Episodes</h2>
-<p class="sec-sub">Each episode rings up a few line items on the map.</p>
+<p class="sec-sub">Each episode answers a few questions on the map.</p>
 <div class="stubs" id="stubs"></div>
 </section>
 </div>
@@ -143,45 +143,43 @@ Tax Not Included</a>
 <div class="reader wrap" id="reader"></div>
 </main>
 
-<footer><div class="wrap"><span>Keep this receipt. States will.</span><span>Tax Not Included, a learning series by Natasha Agarwal</span></div></footer>
+<footer><div class="wrap"><span>Keep this receipt. States will.</span><span>A learning series by Natasha Agarwal</span></div></footer>
 
 <script>
 {
 /* The map. Add a line item any time; "short" is the one-line answer shown once an episode covers it. */
 const QUESTIONS=[
- {q:"Does the seller have to collect?",short:"Only if it sold enough into the state this year. That bar is economic nexus."},
+ {q:"Does the seller have to collect?",short:"Only if it sells enough into the state."},
  {q:"Is the item taxable?",short:""},
  {q:"At what rate?",short:""},
- {q:"If the seller didn't collect, who owes it?",short:"The buyer. The tax changes seats and becomes use tax."},
- {q:"Who pays the state, and when?",short:"The buyer pays directly, on a return they already file."},
+ {q:"If not, who owes it?",short:"The buyer. Now it's called use tax."},
+ {q:"Who pays the state, and when?",short:"The buyer, on a return they already file."},
  {q:"Who checks?",short:""}
 ];
 
 const EPISODES=[
  {n:1,status:"live",date:"Dec 2026",title:"The tax that changes seats",
-  myth:"If the seller didn't charge sales tax, nobody owes it.",
+  myth:"No sales tax on the bill? Then nobody owes it.",
   covers:[1,4,5],
   body:[
-   ["p","That's a myth. It was also the first thing I had to unlearn."],
-   ["p","I'm a PM learning US sales and use tax in public. To keep myself on track, I'm using one simple map: six questions every taxable sale has to answer. Today: questions 1, 4 and 5."],
+   ["p","Not true. It was the first thing I had to unlearn."],
+   ["p","I'm a PM learning US sales tax in public. I use one map: six questions every sale must answer. Today we cover three."],
    ["h","1. Does the seller have to collect?"],
-   ["p","It depends on the seller, not the order. Each state asks one question: did this seller sell enough into my state this year? That's called economic nexus."],
-   ["p","In most states the bar is $100,000 in sales. Cross it, and the seller collects on every taxable sale from the first dollar. Stay under it, and the seller collects nothing."],
-   ["h","4. If the seller didn't collect, who owes it?"],
-   ["p","The buyer. The tax doesn't disappear. It just changes seats."],
-   ["p","When the buyer pays it, it's called use tax. Same rate, same money, different person paying."],
+   ["p","Only if it sells enough into that state. Most states set the bar at $100,000 a year. Below it, the seller charges nothing."],
+   ["h","4. If not, who owes it?"],
+   ["p","The buyer. The tax just changes seats. Now it's called use tax."],
    ["h","5. Who pays the state, and when?"],
-   ["p","The buyer pays the state directly, on a return they already file. Businesses do it monthly, quarterly or yearly. Individuals do it once a year with their income tax."],
-   ["aside","The US has more than 12,000 sales tax jurisdictions. Every one of them has an opinion about your invoice."],
-   ["pm",{tax:"Is tax owed on this sale?",pm:"Which system knows the answer, and at what moment?",
-     after:"That second question is the job. If you build checkout, your product lives on question 1. If you build AP or procurement, it lives on questions 4 and 5. Same invoice, opposite sides."}],
-   ["next","Next up, question 6: who checks? And does anyone actually pay use tax?"],
-   ["p","Tax folks, tell me where I've oversimplified. I'm learning in public."]
+   ["p","The buyer. They add it to a tax return they already file. Businesses file monthly, quarterly or yearly. People file once a year."],
+   ["aside","The US has 12,000+ tax jurisdictions. Each one has an opinion about your invoice."],
+   ["pm",{tax:"Is tax owed here?",pm:"Which system knows, and when?",
+     after:"Build checkout? You own question 1. Build AP? You own 4 and 5."}],
+   ["next","Who checks? And does anyone really pay use tax?"],
+   ["p","Tax folks, tell me what I got wrong."]
   ]},
- {n:2,status:"soon",title:"Does anyone actually pay use tax?",
-  myth:"Use tax is just sales tax with extra steps.",covers:[6],body:[]},
- {n:3,status:"soon",title:"Why does use tax even exist?",
-  myth:"Auditing sellers would catch everything.",covers:[4],body:[]}
+ {n:2,status:"soon",title:"Does anyone really pay use tax?",
+  myth:"Everyone pays use tax.",covers:[6],body:[]},
+ {n:3,status:"soon",title:"Why does use tax exist?",
+  myth:"Just audit the seller. Problem solved.",covers:[4],body:[]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -211,7 +209,7 @@ function receipt(current,id){
  const nextRow=next?`<div class="line next"><span class="q"><span class="tw" aria-hidden="true">&gt;</span>${pad(next.k)} ${esc(next.q)}</span><span class="ep">${next.soon?`ep ${next.soon.n} printing`:"printing next"}</span></div>`:"";
  const restRows=rest.length?`<button class="more" data-toggle="${id}-more" aria-expanded="false" aria-controls="${id}-more">+ ${rest.length} more line item${rest.length>1?"s":""}, not printed yet</button>
   <div class="hidden-items" id="${id}-more">${rest.map(x=>`<div class="line"><span class="q"><span class="tw"></span>${pad(x.k)} ${esc(x.q)}</span><span class="ep">${x.soon?`ep ${x.soon.n}`:"soon"}</span></div>`).join("")}</div>`:"";
- return `<div class="r-head"><b>Tax Not Included</b><span>learning US sales and use tax, in public</span></div>
+ return `<div class="r-head"><b>Tax Not Included</b><span>learning US sales tax, in public</span></div>
  <hr class="dash"><div class="cols"><span>line item</span><span>episode</span></div><hr class="dash">
  ${doneRows}${nextRow}${restRows}<hr class="dash">
  <div class="tot"><span>Learned so far</span><span>${learned.size} / ${QUESTIONS.length}</span></div>
