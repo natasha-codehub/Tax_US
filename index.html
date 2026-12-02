@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#eeece7,#151515);--paper:light-dark(#ffffff,#202020);--ink:light-dark(#1b1b1b,#ecebe8);
 --soft:light-dark(#5f5d58,#a9a7a2);--faint:light-dark(#9a978f,#76746f);--rule:light-dark(#cfccc4,#3a3936);
---red:light-dark(#b8463b,#e07a6e);--redbg:light-dark(#f6e4e1,#3a2522)}
+--red:light-dark(#b8463b,#e07a6e);--blue:light-dark(#2c5aa8,#86aeef);--bluebg:light-dark(#e7eefa,#1d2a3f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -49,18 +49,23 @@ linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px repeat-x}
 .line .q{flex:1}
 .line .ep{white-space:nowrap}
 .line.done{color:var(--ink);cursor:pointer}
-.line.done .ep{color:var(--red);font-weight:600}
-.line.done:hover,.line.done:focus-visible{background:var(--redbg);outline:none}
-.line.now{background:var(--redbg);color:var(--red)}
+.line.done .ep{color:var(--blue);font-weight:600}
+.line.done:hover,.line.done:focus-visible{background:var(--bluebg);outline:none}
+.line.now{background:var(--bluebg);color:var(--blue)}
 .line .tw{display:inline-block;width:1em;color:var(--faint)}
 .line.upnext{color:var(--soft)}
-.line.upnext .ep{color:var(--red)}
-.detail{display:none;margin:2px 0 8px 1.6em;padding:8px 10px;border-left:2px solid var(--red);font-size:13px;color:var(--soft)}
+.line.upnext .ep{color:var(--blue)}
+.detail{display:none;margin:2px 0 8px 1.6em;padding:8px 10px;border-left:2px solid var(--blue);font-size:13px;color:var(--soft)}
 .detail.open{display:block}
-.detail a{color:var(--red);font-weight:600}
+.detail a{color:var(--blue);font-weight:600}
 .more{display:block;width:100%;margin:6px 0 0;padding:8px;background:none;border:1.5px dashed var(--rule);border-radius:3px;font:inherit;font-size:13px;color:var(--soft);cursor:pointer;min-height:40px}
 .more:hover,.more:focus-visible{color:var(--ink);border-color:var(--soft);outline:none}
 .hidden-items{display:none}.hidden-items.open{display:block}
+a.line{text-decoration:none}
+.subs{list-style:none;margin:2px 0 10px;padding:0 0 0 1.6em;font-size:13px;color:var(--soft)}
+.subs li{padding:2px 0}
+.subs li::before{content:"- ";color:var(--faint)}
+.subs.muted{color:var(--faint)}
 .tot{display:flex;justify-content:space-between;font-weight:600;margin-top:4px}
 .sub{display:flex;justify-content:space-between;color:var(--soft)}
 .stamp{display:block;width:150px;margin:18px auto 8px;transform:rotate(-7deg)}
@@ -77,18 +82,17 @@ h2{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:700}
 .stub .myth{font-size:15px;color:var(--soft);margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--rule);padding:2px 8px;border-radius:3px;color:var(--soft)}
-.stub.live .chip{border-color:var(--red);color:var(--red)}
+.stub.live .chip{border-color:var(--blue);color:var(--blue)}
 .stub.live:hover h3,.stub.live:focus-visible h3{text-decoration:underline}
 .stub.soon{opacity:.75}
-.soonlbl{color:var(--red)}
+.soonlbl{color:var(--blue)}
 .reader{display:none;padding-top:clamp(28px,4vw,56px);padding-bottom:72px}
 body.reading .home{display:none}body.reading .reader{display:block}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
 .back{font-size:15px;color:var(--soft);text-decoration:none;display:inline-block;margin-bottom:22px}
 .back:hover{color:var(--ink)}
 article{max-width:680px}
 .kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);margin-bottom:12px}
-.myth-box{border:2px solid var(--red);color:var(--red);padding:16px 18px;margin:0 0 26px;transform:rotate(-.6deg);background:var(--paper)}
+.myth-box{border:2px solid var(--blue);color:var(--blue);padding:16px 18px;margin:0 0 26px;transform:rotate(-.6deg);background:var(--paper)}
 .myth-box small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;margin-bottom:4px}
 .myth-box p{margin:0;font-size:21px;line-height:1.35;font-weight:500}
 article h3{font-size:21px;margin:32px 0 6px}
@@ -99,15 +103,12 @@ article ol,article ul{padding-left:1.3em;margin:0 0 16px}
 .pm .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:8px 0}
 .pm .row+.row{border-top:1.5px dashed var(--rule)}
 .pm .who{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);padding-top:3px}
-.pm .row.pmrow .who{color:var(--red);font-weight:600}
+.pm .row.pmrow .who{color:var(--blue);font-weight:600}
 .pm .row.pmrow .say{font-weight:500}
 .pm .after{margin:12px 0 0;color:var(--soft);font-size:16px}
 .next{font-family:"IBM Plex Mono",monospace;font-size:14px;border-top:1.5px dashed var(--rule);padding-top:16px;margin-top:34px;color:var(--soft)}
-.side{position:sticky;top:24px}
-.side .receipt{padding:20px 20px 16px;font-size:13px}
 footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.side .receipt{max-width:100%}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ring{display:none}nav a{margin:0 14px 0 0}}
 @media(prefers-reduced-motion:no-preference){.line.done{transition:background .15s}}
 </style>
@@ -115,7 +116,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="#" aria-label="Tax Not Included home">
-<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M3 2h24v30l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h14M8 15h14M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="21" r="3" fill="none" stroke="#b8463b" stroke-width="2"/></svg>
+<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M3 2h24v30l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h14M8 15h14M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="21" r="3" fill="none" stroke="#2c5aa8" stroke-width="2"/></svg>
 Tax Not Included</a>
 <nav><a href="#map">The map</a><a href="#episodes">Episodes</a></nav>
 </div></header>
@@ -191,28 +192,19 @@ const nextSoon=q=>EPISODES.find(e=>e.status==="soon"&&e.covers.includes(q));
 const stampSvg=`<svg class="stamp" viewBox="0 0 150 54" role="img" aria-label="Stamp: use tax may apply"><rect x="3" y="3" width="144" height="48" rx="4" fill="none" stroke="var(--red)" stroke-width="2.5"/><rect x="8" y="8" width="134" height="38" rx="2" fill="none" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 2"/><text x="75" y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="var(--red)">use tax may apply</text></svg>`;
 const barsSvg=()=>{let x=0,r="";const w=[2,1,3,1,1,2,4,1,2,1,3,2,1,1,3,1,2,4,1,2,1,1,3,2,1,2,3,1,1,2,1,3,2];for(const v of w){r+=`<rect x="${x}" y="0" width="${v}" height="34" fill="currentColor"/>`;x+=v+2}return `<svg class="bars" viewBox="0 0 ${x} 34" preserveAspectRatio="none" aria-hidden="true" style="color:var(--soft)">${r}</svg>`};
 
-function receipt(current,id){
+function receipt(id){
  const learned=new Set(live.flatMap(e=>e.covers));
- const all=QUESTIONS.map((x,i)=>({k:i+1,...x,ep:firstLive(i+1),soon:nextSoon(i+1)}));
- const done=all.filter(x=>x.ep);
- const open=all.filter(x=>!x.ep);
- const sched=open.filter(x=>x.soon).sort((a,b)=>a.soon.n-b.soon.n);
- const next=sched[0]||open[0];
- const rest=open.filter(x=>x!==next);
- const doneRows=done.map(x=>{
-  const isNow=current&&current.covers.includes(x.k);
-  const did=`${id}-q${x.k}`;
-  const link=current&&current.n===x.ep.n?"":` <a href="#ep-${x.ep.n}">Read episode ${x.ep.n}</a>`;
-  return `<button class="line done${isNow?" now":""}" data-toggle="${did}" aria-expanded="${isNow?"true":"false"}" aria-controls="${did}"><span class="q"><span class="tw" aria-hidden="true">${isNow?"-":"+"}</span>${pad(x.k)} ${esc(x.q)}</span><span class="ep">ep ${x.ep.n}</span></button>
-  <div class="detail${isNow?" open":""}" id="${did}">${esc(x.short||"Covered in this episode.")}${link}</div>`;
- }).join("");
- const nextRow=next?`<div class="line upnext"><span class="q"><span class="tw" aria-hidden="true">&gt;</span>${pad(next.k)} ${esc(next.q)}</span><span class="ep">${next.soon?`ep ${next.soon.n} printing`:"printing next"}</span></div>`:"";
- const restRows=rest.length?`<button class="more" data-toggle="${id}-more" aria-expanded="false" aria-controls="${id}-more">+ ${rest.length} more line item${rest.length>1?"s":""}, not printed yet</button>
-  <div class="hidden-items" id="${id}-more">${rest.map(x=>`<div class="line"><span class="q"><span class="tw"></span>${pad(x.k)} ${esc(x.q)}</span><span class="ep">${x.soon?`ep ${x.soon.n}`:"soon"}</span></div>`).join("")}</div>`:"";
+ const subs=(e,muted)=>`<ul class="subs${muted?" muted":""}">${e.covers.map(k=>`<li>${esc(QUESTIONS[k-1].q)}</li>`).join("")}</ul>`;
+ const liveRows=live.map(e=>`<a class="line done" href="#ep-${e.n}"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">read</span></a>${subs(e)}`).join("");
+ const soon=EPISODES.filter(e=>e.status==="soon").sort((x,y)=>x.n-y.n);
+ const next=soon[0],rest=soon.slice(1);
+ const nextRow=next?`<div class="line upnext"><span class="q"><span class="tw" aria-hidden="true">&gt;</span>Ep ${pad(next.n)} ${esc(next.title)}</span><span class="ep">printing</span></div>${subs(next,true)}`:"";
+ const restRows=rest.length?`<button class="more" data-toggle="${id}-more" data-count="${rest.length}" aria-expanded="false" aria-controls="${id}-more">+ ${rest.length} more episode${rest.length>1?"s":""}, not printed yet</button>
+  <div class="hidden-items" id="${id}-more">${rest.map(e=>`<div class="line"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">soon</span></div>${subs(e,true)}`).join("")}</div>`:"";
  return `<div class="r-head"><b>Tax Not Included</b><span>learning US sales tax, in public</span></div>
- <hr class="dash"><div class="cols"><span>line item</span><span>episode</span></div><hr class="dash">
- ${doneRows}${nextRow}${restRows}<hr class="dash">
- <div class="tot"><span>Learned so far</span><span>${learned.size} / ${QUESTIONS.length}</span></div>
+ <hr class="dash"><div class="cols"><span>episode</span><span></span></div><hr class="dash">
+ ${liveRows}${nextRow}${restRows}<hr class="dash">
+ <div class="tot"><span>Questions answered</span><span>${learned.size} / ${QUESTIONS.length}</span></div>
  <div class="sub"><span>Episodes printed</span><span>${live.length}</span></div>
  <div class="sub"><span>Tax collected</span><span>$0.00</span></div>
  ${stampSvg}${barsSvg()}<div class="fine">keep this receipt. states will.</div>`;
@@ -238,19 +230,17 @@ function block([t,v]){
 }
 
 function reader(e){
- const covers=e.covers.map(c=>`Q${pad(c)}`).join(", ");
  return `<a class="back" href="#">Back to the map</a>
- <div class="rgrid"><article>
-  <div class="kicker">Episode ${pad(e.n)} · ${esc(e.date||"")} · covers ${covers}</div>
+<article>
+  <div class="kicker">Episode ${pad(e.n)} · ${esc(e.date||"")}</div>
   <h1>${esc(e.title)}</h1>
   <div class="myth-box"><small>Myth</small><p>"${esc(e.myth)}"</p></div>
   ${e.body.map(block).join("")}
- </article>
- <aside class="side"><div class="paper receipt" id="sideReceipt">${receipt(e,"s")}</div></aside></div>`;
+ </article>`;
 }
 
 const big=document.getElementById("bigReceipt"),st=document.getElementById("stubs"),rd=document.getElementById("reader");
-big.innerHTML=receipt(null,"m");st.innerHTML=stubs();
+big.innerHTML=receipt("m");st.innerHTML=stubs();
 
 function route(){
  const m=location.hash.match(/^#ep-(\d+)$/);
@@ -264,7 +254,7 @@ document.addEventListener("click",ev=>{
  const t=document.getElementById(b.dataset.toggle);if(!t)return;
  const on=!t.classList.contains("open");t.classList.toggle("open",on);b.setAttribute("aria-expanded",on);
  const tw=b.querySelector(".tw");if(tw)tw.textContent=on?"-":"+";
- if(b.classList.contains("more")){const n=t.children.length;b.textContent=on?"Hide unprinted line items":`+ ${n} more line item${n>1?"s":""}, not printed yet`}
+ if(b.classList.contains("more")){const n=+b.dataset.count;b.textContent=on?"Hide unprinted episodes":`+ ${n} more episode${n>1?"s":""}, not printed yet`}
 });
 window.addEventListener("hashchange",route);route();
 }

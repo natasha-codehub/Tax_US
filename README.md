@@ -17,9 +17,9 @@ Every episode answers some of the six questions that every taxable sale has to a
 
 The receipt on the home page reveals itself as the series grows:
 
-- Questions an episode has covered print as line items. Tap one to see a one-line answer and a link to its episode.
-- The next question in line shows as "printing".
-- Everything else stays folded under "more line items, not printed yet".
+- Published episodes print as line items, with the questions each one answers listed underneath.
+- The next episode shows as "printing".
+- Later episodes stay folded under "more episodes, not printed yet".
 
 To grow the map, add a new entry to the `QUESTIONS` list in `index.html`: `{q: "The question", short: "One-line answer"}`. Leave `short` empty until an episode covers it.
 
