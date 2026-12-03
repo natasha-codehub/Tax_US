@@ -118,6 +118,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cmp tbody th{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--faint);width:30%}
 .cmp tbody tr+tr th,.cmp tbody tr+tr td{border-top:1px dashed var(--rule)}
 @media(max-width:600px){.cmpwrap{padding:10px 12px}.cmp{font-size:14px}.cmp th,.cmp td{padding:8px 5px}}
+.flow{padding:18px 20px;margin:24px 0}
+.frow+.frow{border-top:1.5px dashed var(--rule);margin-top:12px;padding-top:12px}
+.flabel{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--blue);font-weight:600;margin-bottom:8px}
+.fsteps{display:flex;align-items:center;flex-wrap:wrap;gap:6px 4px}
+.fnode{border:1.5px solid var(--ink);padding:6px 12px;border-radius:4px;font-weight:500;background:var(--paper)}
+.farr{display:inline-flex;flex-direction:column;align-items:center;padding:0 6px;color:var(--soft);line-height:1.1}
+.farr small{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--blue);font-weight:600}
+.fnote{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin:22px 0}
+.mini{padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.mini b{display:block;color:var(--blue);margin-bottom:8px}
+.ml{display:flex;justify-content:space-between;padding:3px 0}
+.ml.mt{border-top:1.5px dashed var(--rule);margin-top:6px;padding-top:7px;font-weight:600}
+.mini p{margin:10px 0 0;font-family:"DM Sans",sans-serif;font-size:14px;color:var(--soft)}
+.check{border:1.5px solid var(--blue);border-radius:6px;padding:18px 20px;margin:28px 0;background:var(--paper)}
+.check small,.jar small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--blue);font-weight:600;margin-bottom:6px}
+.cq{font-weight:500;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--blue);outline:none}
+.opt.right{border-color:var(--blue);background:var(--bluebg);color:var(--blue);font-weight:500}
+.opt.wrong{text-decoration:line-through;color:var(--faint)}
+.why{margin:12px 0 0;color:var(--soft)}
+.jar{border:1.5px dashed var(--rule);padding:16px 20px;margin:28px 0}
+.jar dl{margin:0}
+.jar dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding:5px 0}
+.jar dt{font-weight:600}
+.jar dd{margin:0;color:var(--soft)}
+@media(max-width:600px){.jar dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 </head>
 <body>
@@ -171,26 +200,37 @@ const EPISODES=[
   covers:[4,5],
   body:[
    ["p","No. You never pay both. It's one tax with two names."],
-   ["p","I'm a PM learning US sales tax in public. These are the questions I asked first, and the answers that finally made it click."],
+   ["p","I'm a PM learning US sales tax in public. These are the first questions I asked, and the answers that made it click."],
    ["h","Sales tax: the seller's job"],
    ["p","The seller adds tax to your bill. Then the seller sends that money to the state."],
    ["h","Use tax: the buyer's job"],
-   ["p","Sometimes the seller doesn't charge tax. The tax doesn't go away. The buyer owes it."],
-   ["p","The buyer works out the amount and pays the state directly. That's use tax."],
+   ["p","Sometimes the seller doesn't charge tax. The tax doesn't go away. The buyer owes it, and pays the state directly. That's use tax."],
+   ["flow",[
+     {label:"Sales tax",steps:["Buyer","$1,080","Seller","$80","State"]},
+     {label:"Use tax",steps:["Buyer","$80","State"],note:"The buyer still pays the seller $1,000. The seller sends nothing to the state."}]],
+   ["h","Let's put numbers on it"],
+   ["p","A company buys a $1,000 printer. The tax rate where it's used is 8%."],
+   ["money",[
+     {title:"Sales tax",lines:[["Printer","$1,000"],["Tax at 8%","$80"]],total:["Bill total","$1,080"],foot:"The seller sends $80 to the state."},
+     {title:"Use tax",lines:[["Printer","$1,000"],["Tax at 8%","$0"]],total:["Bill total","$1,000"],foot:"The buyer still owes $80, and sends it to the state."}]],
+   ["p","Same $80. Different person sending it."],
    ["compare",{heads:["Sales tax","Use tax"],rows:[
      ["Who adds it","The seller, on the bill","The buyer, on their own"],
      ["Who pays the state","The seller","The buyer"],
      ["Rate","The local rate","The same rate"],
-     ["When it applies","The seller must collect","The seller didn't collect"],
-     ["Where it's filed","The seller's tax return","The buyer's tax return"]]}],
+     ["When it applies","The seller must collect","The seller didn't collect"]]}],
    ["h","How does a buyer even know?"],
-   ["p","They check the invoice. A taxable item with no tax line means use tax is owed. A lower rate than their local one means they owe the difference."],
+   ["p","They check the invoice, which is just the bill. A taxable item, meaning one the state charges tax on, with no tax line means use tax is owed."],
    ["p","One catch. If the buyer will resell the item, nothing is owed."],
    ["h","When does the buyer pay?"],
-   ["p","Not per purchase. They add it up and put it on a return they already file. Businesses file monthly, quarterly or yearly. People file once a year, with income tax."],
+   ["p","Not on every purchase. They add it all up and pay it with their tax return, the form they already send the state."],
    ["aside","One tax, with a backup plan. Use tax is the backup."],
-   ["pm",{tax:"Was tax charged on this invoice?",pm:"Whose system should notice that it wasn't?",
-     after:"On the selling side, that's checkout. On the buying side, that's AP. One tax, two products."}],
+   ["pm",{tax:"Was tax charged on this bill?",pm:"Which product should catch it when tax wasn't charged?",
+     after:"If you build checkout, the screen where a customer clicks Pay, it decides whether to add tax. If you build the tool that AP uses to pay bills, it should flag bills where tax is missing."}],
+   ["check",{q:"Your company buys a $2,000 laptop for an employee. The seller charges no sales tax. Who owes the tax?",
+     opts:["Nobody. No tax on the bill means no tax.","Your company, as use tax.","The company that made the laptop."],a:1,
+     why:"The tax didn't vanish. Your company is the one using the laptop, so it owes use tax and pays the state directly."}],
+   ["jar",[["Invoice","The bill a seller sends."],["Taxable","An item the state charges tax on."],["Checkout","The screen where a customer clicks Pay."],["AP (accounts payable)","The team that pays a company's bills."],["Tax return","The form a business or person sends the state to report tax."]]],
    ["next","Why would a seller not charge tax at all? It's the $100,000 question."],
    ["p","Tax folks, tell me what I got wrong."]
   ]},
@@ -201,15 +241,25 @@ const EPISODES=[
    ["p","They don't. The size of your order doesn't matter. The size of the seller does."],
    ["p","Last episode: if the seller doesn't charge sales tax, the buyer owes use tax. Today: when does the seller have to charge?"],
    ["h","1. Does the seller have to collect?"],
-   ["p","Each state asks one question. Did this seller sell enough into my state this year? That's called economic nexus."],
-   ["p","Most states set the bar at $100,000 in sales. Cross it, and the seller charges tax from the first dollar. Stay under it, and the seller charges nothing."],
+   ["p","To collect means to add tax to the bill and pass that money to the state."],
+   ["p","Each state asks one question. Did this seller sell enough into my state this year? That bar is called economic nexus. In most states it's $100,000 in sales."],
+   ["p","Cross the bar, and the seller charges tax on every order, from the first dollar. Stay under it, and the seller charges nothing."],
+   ["h","Two sellers, one state"],
+   ["p","Both sell into the same state. The state's bar is $100,000."],
+   ["compare",{heads:["Seller A","Seller B"],rows:[
+     ["Sales into the state this year","$60,000","$250,000"],
+     ["Over the bar?","No","Yes"],
+     ["Charges tax on a $50 order?","No","Yes"],
+     ["Who sends the tax to the state?","The buyer, as use tax","The seller"]]}],
    ["h","So where does the tax go?"],
-   ["p","It changes seats. It moves from the seller to the buyer, as use tax."],
-   ["h","Why the bar exists"],
-   ["p","Before 2018, a seller only had to collect in states where it had an office or a warehouse. A Supreme Court case called Wayfair changed that. Now sales count too."],
+   ["p","With Seller A, it changes seats. It moves from the seller to the buyer, as use tax."],
    ["aside","The US has 12,000+ tax jurisdictions. Each one has an opinion about your invoice."],
-   ["pm",{tax:"Is tax owed here?",pm:"Which system knows, and when?",
-     after:"Checkout has to know which states the seller has crossed the bar in. Before the customer clicks pay."}],
+   ["pm",{tax:"Is tax owed on this order?",pm:"Which system knows, and when?",
+     after:"If you build checkout, it needs a list of states where the company has crossed the bar. It has to check that list before the customer clicks Pay. If the list is wrong, the company either overcharges customers or ends up owing the tax itself."}],
+   ["check",{q:"A small seller sold $40,000 into a state this year. The state's bar is $100,000. You buy a $30 item from it. Does the seller charge sales tax?",
+     opts:["Yes. Every order is taxed.","No. The seller is under the bar.","Only on orders over $100."],a:1,
+     why:"The bar is about the seller's total sales, not your order. Under the bar, the seller charges nothing. If the item is taxable, you owe use tax instead."}],
+   ["jar",[["Collect","Add tax to the bill and pass it to the state."],["Economic nexus","The sales bar a seller must cross before it charges tax in a state."],["Jurisdiction","A state, county or city that sets its own tax."]]],
    ["next","Who checks? And does anyone really pay use tax?"],
    ["p","Tax folks, tell me what I got wrong."]
   ]},
@@ -260,6 +310,10 @@ function block([t,v]){
  if(t==="h")return `<h3>${esc(v)}</h3>`;
  if(t==="aside")return `<p class="aside">${esc(v)}</p>`;
  if(t==="next")return `<p class="next">Next stop: ${esc(v)}</p>`;
+ if(t==="flow")return `<div class="paper flow">${v.map(r=>`<div class="frow"><span class="flabel">${esc(r.label)}</span><div class="fsteps">${r.steps.map((x,i)=>i%2?`<span class="farr"><small>${esc(x)}</small><span aria-hidden="true">&rarr;</span></span>`:`<span class="fnode">${esc(x)}</span>`).join("")}</div>${r.note?`<p class="fnote">${esc(r.note)}</p>`:""}</div>`).join("")}</div>`;
+ if(t==="money")return `<div class="money">${v.map(m=>`<div class="paper mini"><b>${esc(m.title)}</b>${m.lines.map(l=>`<div class="ml"><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join("")}<div class="ml mt"><span>${esc(m.total[0])}</span><span>${esc(m.total[1])}</span></div><p>${esc(m.foot)}</p></div>`).join("")}</div>`;
+ if(t==="check")return `<div class="check" data-a="${v.a}"><small>Check yourself</small><p class="cq">${esc(v.q)}</p><div class="opts">${v.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><p class="why" hidden>${esc(v.why)}</p></div>`;
+ if(t==="jar")return `<div class="jar"><small>Jargon jar</small><dl>${v.map(([k,d])=>`<div><dt>${esc(k)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>`;
  if(t==="compare")return `<div class="paper cmpwrap"><table class="cmp"><thead><tr><th></th>${v.heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${v.rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  if(t==="list")return `<ul>${v.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
  if(t==="pm")return `<div class="paper pm"><div class="row"><span class="who">tax pro asks</span><span class="say">"${esc(v.tax)}"</span></div><div class="row pmrow"><span class="who">PM asks</span><span class="say">"${esc(v.pm)}"</span></div>${v.after?`<p class="after">${esc(v.after)}</p>`:""}</div>`;
@@ -287,6 +341,12 @@ function route(){
   if(location.hash==="#map"||location.hash==="#episodes"){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}}
 }
 document.addEventListener("click",ev=>{
+ const o=ev.target.closest("button.opt");
+ if(o){const box=o.closest(".check"),right=+box.dataset.a,pick=+o.dataset.i;
+  box.querySelectorAll(".opt").forEach(x=>{x.classList.remove("right","wrong");x.setAttribute("aria-pressed","false")});
+  o.classList.add(pick===right?"right":"wrong");o.setAttribute("aria-pressed","true");
+  if(pick!==right)box.querySelector(`.opt[data-i="${right}"]`).classList.add("right");
+  const w=box.querySelector(".why");w.hidden=false;w.textContent=(pick===right?"Right. ":"Not quite. ")+w.textContent.replace(/^(Right\. |Not quite\. )/,"");return}
  const b=ev.target.closest("button[data-toggle]");if(!b)return;
  const t=document.getElementById(b.dataset.toggle);if(!t)return;
  const on=!t.classList.contains("open");t.classList.toggle("open",on);b.setAttribute("aria-expanded",on);
