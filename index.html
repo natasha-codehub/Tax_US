@@ -155,6 +155,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .r-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .soonhead{font-size:12px;color:var(--blue);font-weight:600;margin:14px 0 4px;padding-top:10px;border-top:1.5px dashed var(--rule)}
 .scrollhint{text-align:center;font-size:11px;color:var(--faint);margin-top:4px}
+.remember{border-left:4px solid var(--blue);background:var(--bluebg);padding:14px 18px;margin:0 0 26px;border-radius:0 4px 4px 0}
+.remember small,.story small,.landmark small,.explain small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--blue);font-weight:600;margin-bottom:6px}
+.remember p{margin:0;font-size:18px;font-weight:500;line-height:1.45}
+.remember p+p{margin-top:6px;font-weight:400}
+.story{margin:34px 0 10px;padding-top:16px;border-top:1.5px dashed var(--rule)}
+.story p{font-size:18px;line-height:1.7}
+.landmark{padding:20px 22px;margin:28px 0}
+.landmark b{display:block;font-size:19px;margin-bottom:10px}
+.lrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1.5px dashed var(--rule)}
+.lrow .who{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);padding-top:3px}
+.lrow p{margin:0}
+.explain{border:1.5px dashed var(--blue);border-radius:6px;padding:14px 18px;margin:28px 0}
+.explain p{margin:0;font-weight:500}
+.timeline{list-style:none;padding:0 0 0 18px;margin:24px 0;border-left:2px solid var(--rule)}
+.timeline li{position:relative;padding:0 0 16px 10px}
+.timeline li::before{content:"";position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.tdate{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--blue);font-weight:600}
+.timeline p{margin:2px 0 0;color:var(--soft)}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
@@ -200,7 +219,7 @@ Tax Not Included</a>
 const QUESTIONS=[
  {q:"Does the seller have to collect?",short:"Only if it sells enough into the state."},
  {q:"Is the item taxable?",short:""},
- {q:"At what rate?",short:""},
+ {q:"At what rate?",short:"The state rate plus every local layer at that address."},
  {q:"Seller didn't collect? Who owes it?",short:"The buyer. Now it's called use tax."},
  {q:"Who pays the state, and when?",short:"The buyer, on a return they already file."},
  {q:"Who checks?",short:""}
@@ -272,26 +291,92 @@ const EPISODES=[
      opts:["Yes. Every order is taxed.","No. The seller is under the bar.","Only on orders over $100."],a:1,
      why:"The bar is about the seller's total sales, not your order. Under the bar, the seller charges nothing. If the item is taxable, you owe use tax instead."}],
    ["jar",[["Collect","Add tax to the bill and pass it to the state."],["Economic nexus","The sales bar a seller must cross before it charges tax in a state."],["Jurisdiction","A state, county or city that sets its own tax."]]],
-   ["next","Who checks? And does anyone really pay use tax?"],
+   ["next","Once a seller has to charge tax, what rate does it use? And why isn't there one US sales tax?"],
    ["p","Tax folks, tell me what I got wrong."]
   ]},
- {n:3,status:"soon",title:"Does anyone really pay use tax?",
+ {n:3,status:"live",date:"Dec 2026",title:"Why the US has no GST",
+  myth:"The US has one national sales tax.",
+  covers:[3],
+  body:[
+   ["p","There isn't one. Each state sets its own sales tax. Then counties, cities and special districts can add their own on top."],
+   ["remember","In the US, sales tax belongs to the states, local taxes stack on top, and the exact address decides the rate."],
+   ["p","Last episode: a seller only has to collect tax once it crosses a state's sales bar. Today: once it does, what rate does it charge? And why is that so hard to answer?"],
+   ["h","Who sets the rate?"],
+   ["p","Not Washington. The federal government has no sales tax at all."],
+   ["p","Each state decides for itself. 45 states and DC charge a statewide sales tax. Five don't: New Hampshire, Oregon, Montana, Alaska and Delaware. People remember them as NOMAD."],
+   ["p","Most states then let local governments add their own rate. 38 states allow local sales taxes. That includes Alaska, which has no state tax but lets its towns charge one."],
+   ["p","I thought the local rate replaced the state rate. Turns out it doesn't. They add up."],
+   ["h","Stacked, not overridden"],
+   ["p","Back to our $1,000 printer at 8%. That 8% isn't one tax. In this made-up example, it's four."],
+   ["money",[
+     {title:"One printer, four taxes",lines:[["State 6%","$60"],["County 1%","$10"],["City 0.5%","$5"],["Transit district 0.5%","$5"]],total:["Total tax 8%","$80"],foot:"Four governments. One tax line on the bill."}]],
+   ["p","A special district, like the transit one here, is an area that adds its own tax to pay for one thing, such as buses."],
+   ["p","Move the printer one street over, outside the city line, and the city's $5 disappears. Same printer, different total."],
+   ["p","That's why a ZIP code isn't enough. Washington State's tax department warns that five-digit ZIP codes don't line up with its tax boundaries. You need the full address."],
+   ["h","Why not one tax, like India's GST?"],
+   ["p","India changed its constitution in 2016. The states agreed to give up many of their own taxes. In return, the centre promised to cover their lost revenue for five years. The states also got a vote on a new GST Council. GST started on 1 July 2017."],
+   ["p","Even then, India kept the states in. A sale inside one state carries two parts: central GST and state GST."],
+   ["compare",{heads:["India GST","US sales tax"],rows:[
+     ["Who sets the rules","One council: centre and states together","Each state, plus local governments"],
+     ["Parts of the tax","Central plus state","State plus local layers"],
+     ["Can a city add its own rate?","No","Yes, in 38 states"],
+     ["Did states give up power?","Yes, by changing the constitution","No"]]}],
+   ["p","For the US to copy India, 50 states would have to give up a big source of their money. Some, like New Hampshire and Oregon, have no sales tax and want to keep it that way. Nobody in Washington can force them."],
+   ["h","What a PM actually needs to know"],
+   ["p","I started out thinking I had to memorize 50 states. I don't. Nobody does."],
+   ["p","Rates change all the time. In the first half of 2026 alone, there were 463 rate changes and new rates. That data lives in a tax engine, the software that finds the right tax for each sale."],
+   ["p","What a PM needs is the pattern:"],
+   ["list",["Rates stack: state, then county, city and district.","In most states, the delivery address decides the rate, down to the street.","A few states break the pattern. Those are worth knowing by name."]],
+   ["p","Three rule-breakers to start with:"],
+   ["list",["Alaska: no state tax, but towns charge their own.","Montana: no sales tax, except a local resort tax in some tourist towns.","Colorado: about 70 \"home rule\" cities write their own tax rules and collect the tax themselves."]],
+   ["story",[
+     "The American colonies broke away from Britain after years of protest against taxes set by a faraway government. So when they built a new country, they were careful about how much power to hand the centre. In 1791, the Tenth Amendment made it official: any power not given to the federal government stays with the states, or with the people. In 1913, the Sixteenth Amendment let the federal government tax income.",
+     "Then the Great Depression hit. Property values fell, property tax money dried up, and states badly needed cash. In 1932, Mississippi tried a general sales tax on everyday purchases. It worked, and by the end of the 1930s, 24 more states had copied it. So sales tax was the states' money from the very start. The federal government never added one of its own."]],
+   ["landmark",{name:"Streamlined Sales and Use Tax Agreement",year:"2005",
+     trigger:"Catalog and online shopping kept growing. But the Supreme Court, in a case called Quill, had said a state couldn't make a seller collect its tax unless the seller had a physical presence there. States hoped Congress would change that. To earn it, they had to make their rules simpler.",
+     changed:"A group of states wrote one shared rulebook. It took effect on October 1, 2005. Member states use the same definitions for common items and run local taxes at the state level. A seller can register in all of them with one application. Today 24 states belong, and the group still struggles to get more to join."}],
+   ["aside","In 1932, the same year Mississippi started its sales tax, Congress tried to pass a national one. The House voted it down."],
+   ["pm",{tax:"What's the rate at this address?",pm:"Does our checkout send the tax engine the full street address, or just the ZIP code?",
+     after:"If you build checkout or invoicing, send the full delivery address. One ZIP code can cover more than one city or district. Get it wrong, and the company either overcharges customers or undercharges and pays the gap itself in an audit."}],
+   ["check",{q:"A printer is delivered to an address where the state rate is 6%, the county adds 1% and the city adds 1%. What rate goes on the bill?",
+     opts:["6%. The state rate wins.","8%. All three add up.","1%. The city rate wins."],a:1,
+     why:"Local rates stack on top of the state rate. They never replace it."}],
+   ["explain","Why doesn't the US have one sales tax like India's GST? Can you explain it to a colleague in two lines?"],
+   ["jar",[["Jurisdiction","A state, county, city or district that sets its own tax."],["Special district","An area that adds its own tax for one purpose."],["Tax engine","Software that finds the right tax for each sale."],["Home rule","A city's power to write its own tax rules."],["GST","India's tax on goods and services, shared by centre and states."]]],
+   ["next","Is this item taxable? Same printer, new question."],
+   ["p","Tax folks, tell me what I got wrong."]
+  ]},
+ {n:4,status:"soon",title:"Is this item taxable?",
+  myth:"If it's sold, it's taxed.",covers:[2],body:[]},
+ {n:5,status:"soon",title:"Does anyone really pay use tax?",
   myth:"Everyone pays use tax.",covers:[6],body:[]},
- {n:4,status:"soon",title:"Why does use tax exist?",
+ {n:6,status:"soon",title:"Why does use tax exist?",
   myth:"Just audit the seller. Problem solved.",covers:[4],body:[]},
- {n:5,status:"soon",title:"Indirect taxation",covers:[],body:[],
-  topics:["Sales tax and use tax","VAT and GST","Excise taxes"]},
- {n:6,status:"soon",title:"Tax determination",covers:[],body:[],
-  topics:["Taxability rules","Product and service classification","Jurisdiction rules"]},
- {n:7,status:"soon",title:"Tax compliance",covers:[],body:[],
-  topics:["Registrations","Returns and filing","Remittance and reporting"]},
- {n:8,status:"soon",title:"Nexus and jurisdiction",covers:[],body:[],
-  topics:["Where a business has tax obligations","And why"]},
- {n:9,status:"soon",title:"Exemption management",covers:[],body:[],
+ {n:7,status:"soon",title:"Tax calculation",covers:[],body:[],
+  topics:["Taxability rules","Product and service classification","Address-level rates"]},
+ {n:8,status:"soon",title:"Exemption certificate management",covers:[],body:[],
   topics:["Exemption certificates","Validation","Customer eligibility"]},
- {n:10,status:"soon",title:"Tax technology",covers:[],body:[],
+ {n:9,status:"soon",title:"Nexus and jurisdiction",covers:[],body:[],
+  topics:["Where a business has tax obligations","And why"]},
+ {n:10,status:"soon",title:"Returns and filing",covers:[],body:[],
+  topics:["Registrations","Returns and filing","Remittance and reporting"]},
+ {n:11,status:"soon",title:"Accounts payable and use tax automation",covers:[],body:[],
+  topics:["Catching missing tax on vendor bills","Accruing use tax","Paying it on the return"]},
+ {n:12,status:"soon",title:"SST participation",covers:[],body:[],
+  topics:["What member states share","Registering once for many states","Certified service providers"]},
+ {n:13,status:"soon",title:"Audit preparedness",covers:[],body:[],
+  topics:["What auditors ask for","Keeping records and certificates","Fixing gaps before an audit"]},
+ {n:14,status:"soon",title:"Tax research",covers:[],body:[],
+  topics:["Finding the rule for a product or service","Reading state guidance","Keeping rules current"]},
+ {n:15,status:"soon",title:"Indirect taxation",covers:[],body:[],
+  topics:["Sales tax and use tax","VAT","Excise taxes"]},
+ {n:16,status:"soon",title:"VAT reporting",covers:[],body:[],
+  topics:["How VAT returns work","Input and output VAT","Cross-border sales"]},
+ {n:17,status:"soon",title:"1099 and W-9 processing",covers:[],body:[],
+  topics:["Collecting W-9s from vendors","Checking tax IDs","Filing 1099s"]},
+ {n:18,status:"soon",title:"Tax technology",covers:[],body:[],
   topics:["Integrations and ERP systems","Invoicing and automation","APIs and tax engines"]},
- {n:11,status:"soon",title:"Product management",covers:[],body:[],
+ {n:19,status:"soon",title:"Product management",covers:[],body:[],
   topics:["Workflows, data and rules engines","Customer problems","Why tax products are complex to build"]}
 ];
 
@@ -343,6 +428,13 @@ function block([t,v]){
  if(t==="compare")return `<div class="paper cmpwrap"><table class="cmp"><thead><tr><th></th>${v.heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${v.rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  if(t==="list")return `<ul>${v.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
  if(t==="pm")return `<div class="paper pm"><div class="row"><span class="who">tax pro asks</span><span class="say">"${esc(v.tax)}"</span></div><div class="row pmrow"><span class="who">PM asks</span><span class="say">"${esc(v.pm)}"</span></div>${v.after?`<p class="after">${esc(v.after)}</p>`:""}</div>`;
+
+ if(t==="remember")return `<div class="remember"><small>If you remember one thing</small><p>${esc(v)}</p></div>`;
+ if(t==="story")return `<div class="story"><small>The why: a true story</small>${v.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`;
+ if(t==="landmark")return `<div class="paper landmark"><small>Landmark moment · ${esc(v.year)}</small><b>${esc(v.name)}</b><div class="lrow"><span class="who">What triggered it</span><p>${esc(v.trigger)}</p></div><div class="lrow"><span class="who">What changed</span><p>${esc(v.changed)}</p></div></div>`;
+ if(t==="explain")return `<div class="explain"><small>Explain it back</small><p>${esc(v)}</p></div>`;
+ if(t==="recall")return `<div class="remember"><small>Recall</small><p class="cq">${esc(v.q)}</p><p>${esc(v.a)}</p></div>`;
+ if(t==="timeline")return `<ol class="timeline">${v.map(i=>`<li><span class="tdate">${esc(i.date)}</span><b>${esc(i.title)}</b><p>${esc(i.text)}</p></li>`).join("")}</ol>`;
  return "";
 }
 

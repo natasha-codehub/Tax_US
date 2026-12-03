@@ -32,7 +32,7 @@ All episodes live in the `EPISODES` list near the bottom of `index.html`. Each o
 - `date`: for example `"Jan 2027"`
 - `title` and `myth`
 - `covers`: which of the six questions it answers, for example `[2, 3]`
-- `body`: the post, as blocks: `["p", text]`, `["h", heading]`, `["aside", nerdy line]`, `["list", [items]]`, `["compare", {heads, rows}]`, `["flow", [rows]]`, `["money", [mini receipts]]`, `["pm", {tax, pm, after}]`, `["check", {q, opts, a, why}]`, `["jar", [[term, meaning]]]`, `["next", text]`
+- `body`: the post, as blocks: `["p", text]`, `["h", heading]`, `["aside", nerdy line]`, `["list", [items]]`, `["compare", {heads, rows}]`, `["flow", [rows]]`, `["money", [mini receipts]]`, `["pm", {tax, pm, after}]`, `["check", {q, opts, a, why}]`, `["jar", [[term, meaning]]]`, `["next", text]`, `["remember", text]`, `["recall", {q, a}]`, `["story", [paragraphs]]`, `["timeline", [{date, title, text}]]`, `["landmark", {name, year, trigger, changed}]`, `["explain", text]`
 
 Change `status` to `"live"`, push, and the site and the map update on their own.
 
