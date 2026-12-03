@@ -150,6 +150,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tag{font-size:clamp(20px,2.4vw,24px);line-height:1.25;font-weight:500;margin:-6px 0 14px;color:var(--blue);text-wrap:balance}
 .intro{color:var(--soft);max-width:34em;margin:0 0 14px}
 .sign{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--ink);border-top:1.5px dashed var(--rule);padding-top:12px;margin:18px 0 16px;max-width:34em}
+.r-scroll{max-height:340px;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px;padding:0 8px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;
+-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent);padding-bottom:28px}
+.r-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.soonhead{font-size:12px;color:var(--blue);font-weight:600;margin:14px 0 4px;padding-top:10px;border-top:1.5px dashed var(--rule)}
+.scrollhint{text-align:center;font-size:11px;color:var(--faint);margin-top:4px}
 </style>
 </head>
 <body>
@@ -273,7 +278,21 @@ const EPISODES=[
  {n:3,status:"soon",title:"Does anyone really pay use tax?",
   myth:"Everyone pays use tax.",covers:[6],body:[]},
  {n:4,status:"soon",title:"Why does use tax exist?",
-  myth:"Just audit the seller. Problem solved.",covers:[4],body:[]}
+  myth:"Just audit the seller. Problem solved.",covers:[4],body:[]},
+ {n:5,status:"soon",title:"Indirect taxation",covers:[],body:[],
+  topics:["Sales tax and use tax","VAT and GST","Excise taxes"]},
+ {n:6,status:"soon",title:"Tax determination",covers:[],body:[],
+  topics:["Taxability rules","Product and service classification","Jurisdiction rules"]},
+ {n:7,status:"soon",title:"Tax compliance",covers:[],body:[],
+  topics:["Registrations","Returns and filing","Remittance and reporting"]},
+ {n:8,status:"soon",title:"Nexus and jurisdiction",covers:[],body:[],
+  topics:["Where a business has tax obligations","And why"]},
+ {n:9,status:"soon",title:"Exemption management",covers:[],body:[],
+  topics:["Exemption certificates","Validation","Customer eligibility"]},
+ {n:10,status:"soon",title:"Tax technology",covers:[],body:[],
+  topics:["Integrations and ERP systems","Invoicing and automation","APIs and tax engines"]},
+ {n:11,status:"soon",title:"Product management",covers:[],body:[],
+  topics:["Workflows, data and rules engines","Customer problems","Why tax products are complex to build"]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -287,16 +306,17 @@ const barsSvg=()=>{let x=0,r="";const w=[2,1,3,1,1,2,4,1,2,1,3,2,1,1,3,1,2,4,1,2
 
 function receipt(id){
  const learned=new Set(live.flatMap(e=>e.covers));
- const subs=(e,muted)=>`<ul class="subs${muted?" muted":""}">${e.covers.map(k=>`<li>${esc(QUESTIONS[k-1].q)}</li>`).join("")}</ul>`;
+ const items=e=>e.topics||e.covers.map(k=>QUESTIONS[k-1].q);
+ const subs=(e,muted)=>`<ul class="subs${muted?" muted":""}">${items(e).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
  const liveRows=live.map(e=>`<a class="line done" href="#ep-${e.n}"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">read</span></a>${subs(e)}`).join("");
  const soon=EPISODES.filter(e=>e.status==="soon").sort((x,y)=>x.n-y.n);
  const next=soon[0],rest=soon.slice(1);
  const nextRow=next?`<div class="line upnext"><span class="q"><span class="tw" aria-hidden="true">&gt;</span>Ep ${pad(next.n)} ${esc(next.title)}</span><span class="ep">printing</span></div>${subs(next,true)}`:"";
- const restRows=rest.length?`<button class="more" data-toggle="${id}-more" data-count="${rest.length}" aria-expanded="false" aria-controls="${id}-more">+ ${rest.length} more episode${rest.length>1?"s":""}, not printed yet</button>
-  <div class="hidden-items" id="${id}-more">${rest.map(e=>`<div class="line"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">soon</span></div>${subs(e,true)}`).join("")}</div>`:"";
+ const restRows=rest.length?`<div class="soonhead">Episodes coming soon</div>${rest.map(e=>`<div class="line"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">soon</span></div>${subs(e,true)}`).join("")}`:"";
  return `<div class="r-head"><b>Tax Not Included</b><span>learning US sales tax, in public</span></div>
  <hr class="dash"><div class="cols"><span>episode</span><span></span></div><hr class="dash">
- ${liveRows}${nextRow}${restRows}<hr class="dash">
+ <div class="r-scroll" tabindex="0" aria-label="Episodes">${liveRows}${nextRow}${restRows}</div>
+ <div class="scrollhint">scroll for all ${EPISODES.length} episodes</div><hr class="dash">
  <div class="tot"><span>Questions answered</span><span>${learned.size} / ${QUESTIONS.length}</span></div>
  <div class="sub"><span>Episodes printed</span><span>${live.length}</span></div>
  <div class="sub"><span>Tax collected</span><span>$0.00</span></div>
@@ -307,7 +327,8 @@ function stubs(){
  return EPISODES.map(e=>{
   const chips=e.covers.map(c=>`<span class="chip">Q${pad(c)}</span>`).join("");
   const head=`<div class="n"><span>Episode ${pad(e.n)}</span><span class="${e.status==="soon"?"soonlbl":""}">${e.status==="live"?esc(e.date||""):"coming soon"}</span></div>`;
-  const inner=`${head}<h3>${esc(e.title)}</h3><p class="myth">Myth: ${esc(e.myth)}</p><div class="chips">${chips}</div>`;
+  const blurb=e.myth?`Myth: ${esc(e.myth)}`:esc(e.topics.join(", ")+".");
+  const inner=`${head}<h3>${esc(e.title)}</h3><p class="myth">${blurb}</p>${chips?`<div class="chips">${chips}</div>`:""}`;
   return e.status==="live"?`<a class="paper stub live" href="#ep-${e.n}">${inner}</a>`:`<div class="paper stub soon">${inner}</div>`;
  }).join("");
 }
