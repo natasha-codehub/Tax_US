@@ -84,7 +84,9 @@ h2{font-size:28px;line-height:1.15;margin:0 0 6px;font-weight:700}
 .chip{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px solid var(--rule);padding:2px 8px;border-radius:3px;color:var(--soft)}
 .stub.live .chip{border-color:var(--blue);color:var(--blue)}
 .stub.live:hover h3,.stub.live:focus-visible h3{text-decoration:underline}
-.stub.soon{opacity:.75}
+.stub.soon{opacity:.45;filter:grayscale(1)}
+.stub.live{box-shadow:inset 0 4px 0 var(--blue);padding-bottom:58px}
+.stub .stamp2{position:absolute;right:16px;bottom:18px;transform:rotate(-8deg);border:2px solid var(--blue);color:var(--blue);font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;padding:3px 8px;border-radius:3px;letter-spacing:.06em}
 .soonlbl{color:var(--blue)}
 .reader{display:none;padding-top:clamp(28px,4vw,56px);padding-bottom:72px}
 body.reading .home{display:none}body.reading .reader{display:block}
@@ -484,7 +486,7 @@ function stubs(){
   const head=`<div class="n"><span>Episode ${pad(e.n)}</span><span class="${e.status==="soon"?"soonlbl":""}">${e.status==="live"?esc(e.date||""):"coming soon"}</span></div>`;
   const blurb=e.myth?`Myth: ${esc(e.myth)}`:esc(e.topics.join(", ")+".");
   const inner=`${head}<h3>${esc(e.title)}</h3><p class="myth">${blurb}</p>${chips?`<div class="chips">${chips}</div>`:""}`;
-  return e.status==="live"?`<a class="paper stub live" href="#ep-${e.n}">${inner}</a>`:`<div class="paper stub soon">${inner}</div>`;
+  return e.status==="live"?`<a class="paper stub live" href="#ep-${e.n}">${inner}<span class="stamp2" aria-hidden="true">PRINTED</span></a>`:`<div class="paper stub soon">${inner}</div>`;
  }).join("");
 }
 
