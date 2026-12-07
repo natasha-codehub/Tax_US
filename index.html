@@ -189,6 +189,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tdate{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--blue);font-weight:600}
 .timeline p{margin:2px 0 0;color:var(--soft)}
 @media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* receipt v2 */
+@media(min-width:761px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.receipt{max-width:520px;font-size:15px;padding:30px 30px 24px}
+.r-head span{text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;font-size:13px;color:var(--soft);margin:14px 0 0}
+.meta span:nth-child(odd){color:var(--faint)}
+.cols,.line{display:grid;grid-template-columns:2.6ch minmax(0,1fr) auto;gap:14px;align-items:baseline}
+.cols span:last-child{text-align:right}
+.line .q{line-height:1.4}
+.subs{padding-left:calc(2.6ch + 14px);font-size:13.5px;line-height:1.5;margin:0 0 12px}
+.line .no{color:var(--faint)}
+.line.done .no{color:var(--soft)}
+.more{margin:8px 0 2px}
+.more[aria-expanded="true"]{display:none}
+section.eps{padding-top:8px;padding-bottom:64px}
+@media(max-width:760px){.receipt{font-size:14px;padding:26px 18px 22px}.cols,.line{gap:10px}.subs{padding-left:calc(2.6ch + 10px)}}
 </style>
 </head>
 <body>
@@ -465,17 +482,20 @@ const barsSvg=()=>{let x=0,r="";const w=[2,1,3,1,1,2,4,1,2,1,3,2,1,1,3,1,2,4,1,2
 
 function receipt(id){
  const items=e=>e.topics||e.covers.map(k=>QUESTIONS[k-1].q);
- const subs=(e,muted)=>`<ul class="subs${muted?" muted":""}">${items(e).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
- const liveRows=live.map(e=>`<a class="line done" href="#ep-${e.n}"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">read</span></a>${subs(e)}`).join("");
+ const norm=t=>t.toLowerCase().replace(/\b(the|this|a|an)\b|[^a-z0-9]/g,"");
+ const subs=(e,muted)=>{const l=items(e).filter(t=>norm(t)!==norm(e.title));return l.length?`<ul class="subs${muted?" muted":""}">${l.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""};
+ const row=(e,cls,status,tag)=>`<${tag} class="line ${cls}"${tag==="a"?` href="#ep-${e.n}"`:""}><span class="no">${pad(e.n)}</span><span class="q">${esc(e.title)}</span><span class="ep">${status}</span></${tag}>`;
+ const liveRows=live.map(e=>row(e,"done","read &rarr;","a")+subs(e)).join("");
  const soon=EPISODES.filter(e=>e.status==="soon").sort((x,y)=>x.n-y.n);
  const next=soon[0],rest=soon.slice(1);
- const nextRow=next?`<div class="line upnext"><span class="q"><span class="tw" aria-hidden="true">&gt;</span>Ep ${pad(next.n)} ${esc(next.title)}</span><span class="ep">printing</span></div>${subs(next,true)}`:"";
- const restRows=rest.length?`<div class="soonhead">Episodes coming soon</div>${rest.map(e=>`<div class="line"><span class="q">Ep ${pad(e.n)} ${esc(e.title)}</span><span class="ep">soon</span></div>${subs(e,true)}`).join("")}`:"";
- return `<div class="r-head"><b>Tax Not Included</b><span>learning US sales tax, in public</span></div>
- <hr class="dash"><div class="cols"><span>episode</span><span></span></div><hr class="dash">
- <div class="r-scroll" tabindex="0" aria-label="Episodes">${liveRows}${nextRow}${restRows}</div>
- <div class="scrollhint">scroll for all ${EPISODES.length} episodes</div><hr class="dash">
- <div class="tot"><span>Episodes printed</span><span>${live.length}</span></div>
+ const nextRow=next?row(next,"upnext","printing","div")+subs(next,true):"";
+ const restRows=rest.length?`<div class="hidden-items" id="moreEps">${rest.map(e=>row(e,"","soon","div")).join("")}</div><button class="more" data-toggle="moreEps" aria-expanded="false" aria-controls="moreEps">+ ${rest.length} more on order</button>`:"";
+ return `<div class="r-head"><b>Tax Not Included</b><span>Tax invoice</span></div>
+ <div class="meta"><span>Invoice no.</span><span>TNI-2026</span><span>Billed to</span><span>New tax PMs</span><span>Terms</span><span>Free. Tax not included.</span></div>
+ <hr class="dash"><div class="cols"><span>no.</span><span>item</span><span>status</span></div><hr class="dash">
+ <div class="r-list">${liveRows}${nextRow}${restRows}</div>
+ <hr class="dash">
+ <div class="tot"><span>Episodes printed</span><span>${live.length} of ${EPISODES.length}</span></div>
  <div class="sub"><span>Tax collected</span><span>$0.00</span></div>
  ${stampSvg}${barsSvg()}<div class="fine">keep this receipt. states will.</div>`;
 }
