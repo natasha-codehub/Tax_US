@@ -267,6 +267,14 @@ const EPISODES=[
   body:[
    ["p","No. You never pay both. It's one tax with two names."],
    ["p","I'm a PM learning US sales tax in public. These are the first questions I asked, and the answers that made it click."],
+   ["h","First, which kind of tax?"],
+   ["p","Sales tax and use tax are indirect taxes. That means the tax is on goods and services you buy, not on what someone earns or owns."],
+   ["compare",{heads:["Indirect tax","Direct tax"],rows:[
+     ["What gets taxed","A sale or a use","Income, profit or property"],
+     ["Examples","Sales tax, seller's use tax, consumer use tax","Payroll, corporate income, personal income and property tax"],
+     ["In this series","The focus","Not the focus"]]}],
+   ["p","Getting indirect tax right is called compliance. It comes down to four jobs:"],
+   ["list",["Find the right jurisdiction, meaning the state and local areas whose tax applies.","Collect the right amount of tax.","File the tax return.","Pay the right government on time."]],
    ["h","Sales tax: the seller's job"],
    ["p","The seller adds tax to your bill. Then the seller sends that money to the state."],
    ["h","Use tax: the buyer's job"],
@@ -274,6 +282,7 @@ const EPISODES=[
    ["flow",[
      {label:"Sales tax",steps:["Buyer","$1,080","Seller","$80","State"]},
      {label:"Use tax",steps:["Buyer","$80","State"],note:"The buyer still pays the seller $1,000. The seller sends nothing to the state."}]],
+   ["p","One more name you'll hear. Sometimes a seller from another state does charge the tax, and some states call that seller's use tax. It looks like sales tax on your bill. The kind you pay yourself is called consumer use tax."],
    ["h","Let's put numbers on it"],
    ["p","A company buys a $1,000 printer. The tax rate where it's used is 8%."],
    ["money",[
@@ -296,7 +305,7 @@ const EPISODES=[
    ["check",{q:"Your company buys a $2,000 laptop for an employee. The seller charges no sales tax. Who owes the tax?",
      opts:["Nobody. No tax on the bill means no tax.","Your company, as use tax.","The company that made the laptop."],a:1,
      why:"The tax didn't vanish. Your company is the one using the laptop, so it owes use tax and pays the state directly."}],
-   ["jar",[["Invoice","The bill a seller sends."],["Taxable","An item the state charges tax on."],["Checkout","The screen where a customer clicks Pay."],["AP (accounts payable)","The team that pays a company's bills."],["Tax return","The form a business or person sends the state to report tax."]]],
+   ["jar",[["Indirect tax","Tax on buying or using goods and services."],["Direct tax","Tax on income, profit or property."],["Taxable","An item the state charges tax on."],["AP (accounts payable)","The team that pays a company's bills."],["Tax return","The form a business or person sends the state to report tax."]]],
    ["next","Why would a seller not charge tax at all? It's the $100,000 question."],
    ["p","Tax folks, tell me what I got wrong."]
   ]},
